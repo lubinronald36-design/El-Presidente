@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ronald DJ – BPM Deck</title>
+
+<style>
+body {
+    background: #000;
+    color: #0f0;
+    font-family: Arial;
+    padding: 20px;
+}
+h1 { margin-bottom: 10px; }
+
+.button {
+    padding: 10px 20px;
+    margin: 5px;
+    background: black;
+    border: 2px solid #0f0;
+    color: #0f0;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.progress-container {
+    position: relative;
+    width: 100%;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    width: 100%;
+}
+
+.cue-marker {
+    position: absolute;
+    top: -5px;
+    width: 4px;
+    height: 20px;
+    background: yellow;
+    display: none;
+}
+
+.bpm-box {
+    margin-top: 10px;
+    color: #0f0;
+}
+</style>
+</head>
+<body>
+
+<h1>Ronald DJ – BPM Mix (git1 + git2)</h1>
+
+<!-- TRACK 1 -->
+<h2>Track 1 (git1.mp3)</h2>
+<button class="button" onclick="t1.play()">▶ Play 1</button>
+<button class="button" onclick="t1.pause()">⏸ Pause 1</button>
+<button class="button" onclick="setCue1()">🎯 Set Cue 1</button>
+<button class="button" onclick="jumpCue1()">⏩ Jump Cue 1</button>
+
+<div class="progress-container">
+    <input id="p1" type="range" class="progress-bar" min="0" max="100" value="0">
+    <div id="cue1" class="cue-marker"></div>
+</div>
+
+<div class="bpm-box">
+    BPM 1: <span id="bpmText1">100%</span><br>
+    <input id="bpm1" type="range" min="50" max="150" value="100">
+</div>
+
+<hr style="border-color:#0f0">
+
+<!-- TRACK 2 -->
+<h2>Track 2 (git2.mp3)</h2>
+<button class="button" onclick="t2.play()">▶ Play 2</button>
+<button class="button" onclick="t2.pause()">⏸ Pause 2</button>
+<button class="button" onclick="setCue2()">🎯 Set Cue 2</button>
+<button class="button" onclick="jumpCue2()">⏩ Jump Cue 2</button>
+
+<div class="progress-container">
+    <input id="p2" type="range" class="progress-bar" min="0" max="100" value="0">
+    <div id="cue2" class="cue-marker"></div>
+</div>
+
+<div class="bpm-box">
+    BPM 2: <span id="bpmText2">100%</span><br>
+    <input id="bpm2" type="range" min="50" max="150" value="100">
+</div>
+
+<script>
+// Load audio
+let t1 = new Audio("git1.mp3");
+let t2 = new Audio("git2.mp3");
+
+// Progress bars
+let p1 = document.getElementById("p1");
+let p2 = document.getElementById("p2");
+
+// Cue points
+let cuePos1 = 0, cuePos2 = 0;
+
+// Cue markers
+let cue1 = document.getElementById("cue1");
+let cue2 = document.getElementById("cue2");
+
+// Time update progress bar
+t1.addEventListener("timeupdate", () => {
+    p1.value = (t1.currentTime / t1.duration) * 100;
+});
+t2.addEventListener("timeupdate", () => {
+    p2.value = (t2.currentTime / t2.duration) * 100;
+});
+
+// Scrubbing
+p1.addEventListener("input", () => {
+    t1.currentTime = (p1.value / 100) * t1.duration;
+});
+p2.addEventListener("input", () => {
+    t2.currentTime = (p2.value / 100) * t2.duration;
+});
+
+// Cue control
+function setCue1() {
+    cuePos1 = t1.currentTime;
+    cue1.style.left = (cuePos1 / t1.duration) * 100 + "%";
+    cue1.style.display = "block";
+}
+
+function jumpCue1() {
+    t1.currentTime = cuePos1;
+}
+
+function setCue2() {
+    cuePos2 = t2.currentTime;
+    cue2.style.left = (cuePos2 / t2.duration) * 100 + "%";
+    cue2.style.display = "block";
+}
+
+function jumpCue2() {
+    t2.currentTime = cuePos2;
+}
+
+// BPM (playback rate)
+let bpmSlider1 = document.getElementById("bpm1");
+let bpmSlider2 = document.getElementById("bpm2");
+
+let bpmText1 = document.getElementById("bpmText1");
+let bpmText2 = document.getElementById("bpmText2");
+
+bpmSlider1.addEventListener("input", () => {
+    let rate = bpmSlider1.value / 100;
+    t1.playbackRate = rate;
+    bpmText1.innerText = bpmSlider1.value + "%";
+});
+
+bpmSlider2.addEventListener("input", () => {
+    let rate = bpmSlider2.value / 100;
+    t2.playbackRate = rate;
+    bpmText2.innerText = bpmSlider2.value + "%";
+});
+</script>
+
+</body>
+</html>
